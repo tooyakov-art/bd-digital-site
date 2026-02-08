@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD Digital — Сайты и приложения для бизнеса в Казахстане</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        dark: { 800: '#1e1b2e', 900: '#0f0d1a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(99,102,241,0.15); }
+        .pulse-btn { animation: pulse-shadow 2s infinite; }
+        @keyframes pulse-shadow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(37,211,102,0); }
+        }
+        .stat-number { font-variant-numeric: tabular-nums; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-dark-900 text-white font-sans antialiased">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-dark-900/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-purple-500 flex items-center justify-center font-bold text-sm">BD</div>
+                <span class="font-bold text-lg">BD Digital</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm text-gray-400">
+                <a href="#cases" class="hover:text-white transition">Кейсы</a>
+                <a href="#services" class="hover:text-white transition">Услуги</a>
+                <a href="#price" class="hover:text-white transition">Цены</a>
+                <a href="#process" class="hover:text-white transition">Как работаем</a>
+            </div>
+            <a href="https://wa.me/77776203937?text=Здравствуйте!%20Хочу%20обсудить%20проект" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.19 0-4.22-.696-5.882-1.878l-.42-.312-2.647.888.888-2.647-.312-.42A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                Написать
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pt-32 pb-20 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-600/10 to-transparent pointer-events-none"></div>
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center relative">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-sm text-gray-300 mb-8">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                Астана, Казахстан
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-6">
+                Делаем сайты, которые<br><span class="gradient-text">приносят клиентов</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                Ваши конкуренты уже получают клиентов через интернет.
+                Мы создадим сайт или приложение, которое будет работать на вас 24/7.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/77776203937?text=Хочу%20бесплатный%20аудит%20сайта" class="pulse-btn bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-full text-lg font-bold transition inline-flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+                    Бесплатный аудит сайта
+                </a>
+                <a href="#cases" class="border border-white/20 hover:border-white/40 text-white px-8 py-4 rounded-full text-lg font-semibold transition inline-flex items-center justify-center">
+                    Смотреть кейсы
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-12 px-4 border-y border-white/5">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="fade-in">
+                <div class="text-3xl md:text-4xl font-black gradient-text stat-number">50+</div>
+                <div class="text-gray-400 text-sm mt-1">Проектов сделано</div>
+            </div>
+            <div class="fade-in">
+                <div class="text-3xl md:text-4xl font-black gradient-text stat-number">3 года</div>
+                <div class="text-gray-400 text-sm mt-1">На рынке</div>
+            </div>
+            <div class="fade-in">
+                <div class="text-3xl md:text-4xl font-black gradient-text stat-number">+40%</div>
+                <div class="text-gray-400 text-sm mt-1">Средний рост продаж</div>
+            </div>
+            <div class="fade-in">
+                <div class="text-3xl md:text-4xl font-black gradient-text stat-number">98%</div>
+                <div class="text-gray-400 text-sm mt-1">Клиентов довольны</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-3xl md:text-4xl font-black mb-6">Вы теряете деньги <span class="text-red-400">каждый день</span></h2>
+            <p class="text-gray-400 text-lg mb-12">Пока у вас нет нормального сайта — ваши клиенты уходят к конкурентам</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-red-500/5 border border-red-500/20 rounded-2xl p-6 text-left">
+                    <div class="text-3xl mb-3">📱</div>
+                    <h3 class="font-bold mb-2">70% ищут в телефоне</h3>
+                    <p class="text-gray-400 text-sm">Клиенты ищут "стоматология рядом" — если вас нет, вас не существует</p>
+                </div>
+                <div class="bg-red-500/5 border border-red-500/20 rounded-2xl p-6 text-left">
+                    <div class="text-3xl mb-3">⏰</div>
+                    <h3 class="font-bold mb-2">Запись по телефону = потери</h3>
+                    <p class="text-gray-400 text-sm">Ночью, в выходные, когда занято — клиент уходит к тем, где есть онлайн-запись</p>
+                </div>
+                <div class="bg-red-500/5 border border-red-500/20 rounded-2xl p-6 text-left">
+                    <div class="text-3xl mb-3">💸</div>
+                    <h3 class="font-bold mb-2">Старый сайт отпугивает</h3>
+                    <p class="text-gray-400 text-sm">Если сайт выглядит как из 2015 — клиент не доверяет. Уходит к тем, кто выглядит надёжно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASES -->
+    <section id="cases" class="py-20 px-4 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14 fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Наши <span class="gradient-text">кейсы</span></h2>
+                <p class="text-gray-400">Реальные проекты для бизнеса в Казахстане</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Case 1 -->
+                <div class="card-hover bg-dark-800 border border-white/5 rounded-2xl overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center">
+                        <span class="text-5xl font-black text-white/90">X5</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-brand-500/20 text-brand-500 text-xs font-semibold px-2.5 py-1 rounded-full">Приложение</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full">+2000 юзеров</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">X5 — Маркетплейс</h3>
+                        <p class="text-gray-400 text-sm">Мобильное приложение с каталогом, корзиной и оплатой. Flutter + Firebase. Вышло в Google Play.</p>
+                    </div>
+                </div>
+                <!-- Case 2 -->
+                <div class="card-hover bg-dark-800 border border-white/5 rounded-2xl overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <span class="text-3xl font-black text-white/90">RAIYMBEK<br>DOJO</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-orange-500/20 text-orange-400 text-xs font-semibold px-2.5 py-1 rounded-full">CRM + Сайт</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full">+35% записей</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Raiymbek Dojo — Спортзал</h3>
+                        <p class="text-gray-400 text-sm">CRM-система + онлайн-запись на тренировки. Тренеры видят расписание, клиенты записываются через сайт.</p>
+                    </div>
+                </div>
+                <!-- Case 3 -->
+                <div class="card-hover bg-dark-800 border border-white/5 rounded-2xl overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <span class="text-2xl font-black text-white/90">KAZAKHTELECOM</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs font-semibold px-2.5 py-1 rounded-full">Корп. портал</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Kazakhtelecom — Портал</h3>
+                        <p class="text-gray-400 text-sm">Корпоративный портал для внутренних процессов. Дашборды, отчёты, интеграция с 1С.</p>
+                    </div>
+                </div>
+                <!-- Case 4 -->
+                <div class="card-hover bg-dark-800 border border-white/5 rounded-2xl overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center">
+                        <span class="text-5xl">💎</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-yellow-500/20 text-yellow-400 text-xs font-semibold px-2.5 py-1 rounded-full">Интернет-магазин</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full">+40% продаж</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Ювелирный магазин</h3>
+                        <p class="text-gray-400 text-sm">Онлайн-каталог с фильтрами, корзиной и Kaspi-оплатой. Продажи выросли на 40% за первый месяц.</p>
+                    </div>
+                </div>
+                <!-- Case 5 -->
+                <div class="card-hover bg-dark-800 border border-white/5 rounded-2xl overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+                        <span class="text-3xl font-black text-white/90">ProStep</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-2.5 py-1 rounded-full">EdTech</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full">500+ студентов</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">ProStep — Образование</h3>
+                        <p class="text-gray-400 text-sm">Образовательная платформа с видеокурсами, тестами и сертификатами. LMS под ключ.</p>
+                    </div>
+                </div>
+                <!-- Case 6 - dental -->
+                <div class="card-hover bg-dark-800 border border-white/5 rounded-2xl overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center">
+                        <span class="text-5xl">🦷</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-sky-500/20 text-sky-400 text-xs font-semibold px-2.5 py-1 rounded-full">Лендинг + запись</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2.5 py-1 rounded-full">+30% поток</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Стоматология — Астана</h3>
+                        <p class="text-gray-400 text-sm">Лендинг с онлайн-записью + WhatsApp-напоминания. Поток пациентов вырос на 30%.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14 fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Что мы <span class="gradient-text">делаем</span></h2>
+                <p class="text-gray-400">Полный цикл — от дизайна до запуска и поддержки</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover bg-white/[0.03] border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="w-12 h-12 bg-brand-500/20 rounded-xl flex items-center justify-center mb-4 text-2xl">🌐</div>
+                    <h3 class="font-bold text-lg mb-2">Лендинги</h3>
+                    <p class="text-gray-400 text-sm mb-3">Одностраничники, которые конвертируют. Адаптивный дизайн, быстрая загрузка, форма заявки.</p>
+                    <div class="text-brand-500 font-semibold text-sm">от 150 000 тг</div>
+                </div>
+                <div class="card-hover bg-white/[0.03] border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 text-2xl">💼</div>
+                    <h3 class="font-bold text-lg mb-2">Сайты-визитки</h3>
+                    <p class="text-gray-400 text-sm mb-3">Многостраничные сайты с каталогом услуг, галереей, контактами и интеграцией с 2ГИС.</p>
+                    <div class="text-brand-500 font-semibold text-sm">от 200 000 тг</div>
+                </div>
+                <div class="card-hover bg-white/[0.03] border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mb-4 text-2xl">🛒</div>
+                    <h3 class="font-bold text-lg mb-2">Интернет-магазины</h3>
+                    <p class="text-gray-400 text-sm mb-3">Каталог, корзина, оплата через Kaspi. Панель управления для добавления товаров.</p>
+                    <div class="text-brand-500 font-semibold text-sm">от 400 000 тг</div>
+                </div>
+                <div class="card-hover bg-white/[0.03] border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mb-4 text-2xl">📱</div>
+                    <h3 class="font-bold text-lg mb-2">Мобильные приложения</h3>
+                    <p class="text-gray-400 text-sm mb-3">iOS + Android на Flutter. Маркетплейсы, доставка, онлайн-запись, CRM.</p>
+                    <div class="text-brand-500 font-semibold text-sm">от 500 000 тг</div>
+                </div>
+                <div class="card-hover bg-white/[0.03] border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-4 text-2xl">📊</div>
+                    <h3 class="font-bold text-lg mb-2">CRM-системы</h3>
+                    <p class="text-gray-400 text-sm mb-3">Учёт клиентов, запись, напоминания, аналитика. Больше не теряйте лиды.</p>
+                    <div class="text-brand-500 font-semibold text-sm">от 300 000 тг</div>
+                </div>
+                <div class="card-hover bg-white/[0.03] border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4 text-2xl">🤖</div>
+                    <h3 class="font-bold text-lg mb-2">Telegram-боты</h3>
+                    <p class="text-gray-400 text-sm mb-3">Бот для записи, каталога, рассылок. Автоматизация рутины за копейки.</p>
+                    <div class="text-brand-500 font-semibold text-sm">от 100 000 тг</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICE TABLE -->
+    <section id="price" class="py-20 px-4 bg-white/[0.02]">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-14 fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-4"><span class="gradient-text">Прозрачные</span> цены</h2>
+                <p class="text-gray-400">Без скрытых платежей. Оплата через Kaspi.</p>
+            </div>
+            <div class="overflow-x-auto fade-in">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-white/10">
+                            <th class="py-4 px-4 text-gray-400 font-medium text-sm">Услуга</th>
+                            <th class="py-4 px-4 text-gray-400 font-medium text-sm">Цена</th>
+                            <th class="py-4 px-4 text-gray-400 font-medium text-sm">Сроки</th>
+                            <th class="py-4 px-4 text-gray-400 font-medium text-sm">Что входит</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                            <td class="py-4 px-4 font-semibold">Лендинг</td>
+                            <td class="py-4 px-4 text-brand-500 font-bold">от 150К</td>
+                            <td class="py-4 px-4 text-gray-400">3-5 дней</td>
+                            <td class="py-4 px-4 text-gray-400 text-sm">Дизайн + верстка + форма + адаптив</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                            <td class="py-4 px-4 font-semibold">Сайт-визитка</td>
+                            <td class="py-4 px-4 text-brand-500 font-bold">от 200К</td>
+                            <td class="py-4 px-4 text-gray-400">1-2 нед</td>
+                            <td class="py-4 px-4 text-gray-400 text-sm">Многостраничный + каталог + 2ГИС</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                            <td class="py-4 px-4 font-semibold">Интернет-магазин</td>
+                            <td class="py-4 px-4 text-brand-500 font-bold">от 400К</td>
+                            <td class="py-4 px-4 text-gray-400">2-4 нед</td>
+                            <td class="py-4 px-4 text-gray-400 text-sm">Каталог + корзина + Kaspi + админка</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                            <td class="py-4 px-4 font-semibold">Приложение</td>
+                            <td class="py-4 px-4 text-brand-500 font-bold">от 500К</td>
+                            <td class="py-4 px-4 text-gray-400">1-3 мес</td>
+                            <td class="py-4 px-4 text-gray-400 text-sm">iOS + Android + бэкенд + поддержка</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                            <td class="py-4 px-4 font-semibold">CRM-система</td>
+                            <td class="py-4 px-4 text-brand-500 font-bold">от 300К</td>
+                            <td class="py-4 px-4 text-gray-400">2-4 нед</td>
+                            <td class="py-4 px-4 text-gray-400 text-sm">Учёт клиентов + запись + аналитика</td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition">
+                            <td class="py-4 px-4 font-semibold">Telegram-бот</td>
+                            <td class="py-4 px-4 text-brand-500 font-bold">от 100К</td>
+                            <td class="py-4 px-4 text-gray-400">3-7 дней</td>
+                            <td class="py-4 px-4 text-gray-400 text-sm">Запись + каталог + рассылки</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-8 bg-green-500/10 border border-green-500/20 rounded-2xl p-6 text-center fade-in">
+                <p class="text-green-400 font-semibold mb-2">Оплата через Kaspi</p>
+                <p class="text-gray-400 text-sm">Предоплата 50% — начинаем работу. Остаток после сдачи проекта. 1 месяц поддержки бесплатно.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-14 fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Как мы <span class="gradient-text">работаем</span></h2>
+                <p class="text-gray-400">6 простых шагов от идеи до готового продукта</p>
+            </div>
+            <div class="space-y-6">
+                <div class="flex gap-4 items-start fade-in">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Обсуждаем задачу <span class="text-gray-500 font-normal text-sm">— бесплатно</span></h3>
+                        <p class="text-gray-400 text-sm">Созвон или переписка. Понимаем что нужно, предлагаем решение.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start fade-in">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Предложение + точная цена</h3>
+                        <p class="text-gray-400 text-sm">Скидываем план работ и финальную стоимость. Без сюрпризов.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start fade-in">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Предоплата 50% — старт</h3>
+                        <p class="text-gray-400 text-sm">Оплата через Kaspi. Начинаем работу в тот же день.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start fade-in">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0">4</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Промежуточный результат</h3>
+                        <p class="text-gray-400 text-sm">Показываем дизайн и прототип. Вносим правки до полного согласования.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start fade-in">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0">5</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Сдача + остаток 50%</h3>
+                        <p class="text-gray-400 text-sm">Финальная версия. Разворачиваем на хостинге. Передаём доступы.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start fade-in">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-sm shrink-0">6</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Поддержка 1 месяц <span class="text-green-400 font-normal text-sm">— бесплатно</span></h3>
+                        <p class="text-gray-400 text-sm">Правки, обновления, консультации. Исходный код — ваш.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section class="py-20 px-4 bg-white/[0.02]">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-14 fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Наши <span class="gradient-text">гарантии</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-dark-800 border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="text-2xl mb-3">✅</div>
+                    <h3 class="font-bold mb-2">Правки до согласования</h3>
+                    <p class="text-gray-400 text-sm">Дорабатываем пока вам не понравится. Не ставим лимит на правки.</p>
+                </div>
+                <div class="bg-dark-800 border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="text-2xl mb-3">📦</div>
+                    <h3 class="font-bold mb-2">Исходный код — ваш</h3>
+                    <p class="text-gray-400 text-sm">Передаём все файлы и доступы. Вы не привязаны к нам.</p>
+                </div>
+                <div class="bg-dark-800 border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="text-2xl mb-3">🔄</div>
+                    <h3 class="font-bold mb-2">Возврат предоплаты</h3>
+                    <p class="text-gray-400 text-sm">Если результат не устроит — вернём деньги. Без вопросов.</p>
+                </div>
+                <div class="bg-dark-800 border border-white/5 rounded-2xl p-6 fade-in">
+                    <div class="text-2xl mb-3">🛡️</div>
+                    <h3 class="font-bold mb-2">1 месяц поддержки</h3>
+                    <p class="text-gray-400 text-sm">Бесплатная поддержка после сдачи. Баги, обновления, консультации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-600/20 to-transparent pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto text-center relative fade-in">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">Готовы получать клиентов<br>через интернет?</h2>
+            <p class="text-gray-400 text-lg mb-10">Напишите нам — сделаем бесплатный аудит вашего текущего сайта за 10 минут и покажем где вы теряете деньги.</p>
+            <a href="https://wa.me/77776203937?text=Здравствуйте!%20Хочу%20бесплатный%20аудит%20сайта" class="pulse-btn inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white px-10 py-5 rounded-full text-xl font-bold transition">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+                Написать в WhatsApp
+            </a>
+            <p class="text-gray-500 text-sm mt-4">Отвечаем за 5 минут. Без спама.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 px-4 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-gradient-to-br from-brand-500 to-purple-500 flex items-center justify-center font-bold text-xs">BD</div>
+                <span class="font-semibold text-sm">BD Digital</span>
+                <span class="text-gray-500 text-sm">| Астана, Казахстан</span>
+            </div>
+            <div class="flex gap-6 text-gray-400 text-sm">
+                <a href="https://wa.me/77776203937" class="hover:text-white transition">WhatsApp</a>
+                <a href="tel:+77776203937" class="hover:text-white transition">+7 777 620 39 37</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/77776203937?text=Здравствуйте!%20Интересует%20сайт%20для%20бизнеса" class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 transition pulse-btn">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.19 0-4.22-.696-5.882-1.878l-.42-.312-2.647.888.888-2.647-.312-.42A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+    </a>
+
+    <script>
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
